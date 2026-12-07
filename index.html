@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="荆州学院社团星河——社团介绍、活动动态与在线报名一站式平台。">
+  <title>荆州学院 · 社团星河</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.svg" alt="社团星河logo">
+        <span class="brand-text"><strong>社团星河</strong><small>JINGZHOU UNIVERSITY</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="展开菜单" aria-expanded="false">☰</button>
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html" data-nav="home">首页</a>
+        <a href="clubs.html" data-nav="clubs">社团一览</a>
+        <a href="news.html" data-nav="news">校园动态</a>
+        <a href="join.html" class="nav-cta" data-nav="join">加入我们</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 首页轮播 -->
+    <section class="hero" id="heroCarousel">
+      <div class="container hero-inner">
+        <div class="slides">
+          <article class="slide active">
+            <span class="tag">2026 秋季招新 · 六大社团等你来</span>
+            <h1>在社团里，<br><em>遇见更好的自己</em></h1>
+            <p>音乐、科技、体育、公益……总有一个舞台属于你。和志同道合的伙伴一起，把大学生活过成想要的样子。</p>
+            <div class="slide-actions">
+              <a class="btn btn-primary" href="clubs.html">探索全部社团 →</a>
+              <a class="btn btn-ghost" href="join.html">立即报名</a>
+            </div>
+          </article>
+          <article class="slide">
+            <span class="tag">找到同频的人</span>
+            <h1>热爱可抵岁月长，<br><em>一起玩才更精彩</em></h1>
+            <p>从一场排练、一次分享会、一趟志愿之旅开始，在这里收获朋友、技能与数不清的难忘瞬间。</p>
+            <div class="slide-actions">
+              <a class="btn btn-primary" href="clubs.html">看看有哪些社团</a>
+              <a class="btn btn-ghost" href="news.html">了解社团活动</a>
+            </div>
+          </article>
+          <article class="slide">
+            <span class="tag">你的舞台 由你定义</span>
+            <h1>把想法变成行动，<br><em>让青春闪闪发光</em></h1>
+            <p>零基础也没关系，社团里有耐心的伙伴和开放的氛围。勇敢迈出第一步，剩下的交给我们一起完成。</p>
+            <div class="slide-actions">
+              <a class="btn btn-primary" href="join.html">填写报名信息</a>
+              <a class="btn btn-ghost" href="clubs.html">先逛一逛</a>
+            </div>
+          </article>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="glow"></div>
+          <img src="assets/hero/hero-1.svg" alt="社团活动插画">
+        </div>
+      </div>
+      <div class="container carousel-controls">
+        <button class="arrow prev" type="button" aria-label="上一张">‹</button>
+        <div class="dots" aria-label="轮播指示器"></div>
+        <button class="arrow next" type="button" aria-label="下一张">›</button>
+      </div>
+    </section>
+
+    <!-- 数据条 -->
+    <div class="container">
+      <div class="stats">
+        <div class="stat"><strong>6</strong><span>校级精品社团</span></div>
+        <div class="stat"><strong>1032</strong><span>在册社团成员</span></div>
+        <div class="stat"><strong>48</strong><span>每年特色活动</span></div>
+        <div class="stat"><strong>12</strong><span>合作公益机构</span></div>
+      </div>
+    </div>
+
+    <!-- 社团展示 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Explore Clubs</span>
+            <h2>找到属于你的那一个圈子</h2>
+            <p>六个风格不同的社团，覆盖文艺、科技、体育与公益。点开卡片，看看他们的日常。</p>
+          </div>
+          <a class="text-link" href="clubs.html">查看全部社团 →</a>
+        </div>
+        <div class="filter-bar" id="homeFilters"></div>
+        <div class="card-grid" id="homeClubs"></div>
+      </div>
+    </section>
+
+    <!-- 精彩活动 -->
+    <section class="section-sm" style="background:#fff;border-block:1px solid var(--line);">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Upcoming Events</span>
+            <h2>近期精彩活动</h2>
+            <p>招新、比赛、展览与工作坊，日历已经排满，等你来参与。</p>
+          </div>
+        </div>
+        <div class="event-grid" id="homeEvents"></div>
+      </div>
+    </section>
+
+    <!-- 最新动态 -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Latest News</span>
+            <h2>社团最新动态</h2>
+            <p>发生在社团里的新鲜事，第一时间告诉你。</p>
+          </div>
+          <a class="text-link" href="news.html">更多动态 →</a>
+        </div>
+        <div class="news-list" id="homeNews"></div>
+      </div>
+    </section>
+
+    <!-- 报名横幅 -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="cta-banner">
+          <h2>准备好开启新的故事了吗？</h2>
+          <p>选择你喜欢的社团，填一份简单的报名表。剩下的惊喜，我们从秋天开始慢慢给你。</p>
+          <a class="btn btn-primary" href="join.html">现在加入社团</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <img src="assets/logo.svg" alt="社团星河logo">
+          <span class="brand-text"><strong>社团星河</strong><small>JINGZHOU UNIVERSITY</small></span>
+        </a>
+        <p>荆州学院学生社团联合会官方展示网站。让每一份热爱都有处安放。</p>
+      </div>
+      <div class="footer-col">
+        <h4>快速导航</h4>
+        <a href="index.html">首页</a>
+        <a href="clubs.html">社团一览</a>
+        <a href="news.html">校园动态</a>
+        <a href="join.html">加入我们</a>
+      </div>
+      <div class="footer-col">
+        <h4>联系方式</h4>
+        <a href="mailto:club@example.edu.cn">club@example.edu.cn</a>
+        <a href="index.html">大学生活动中心 301</a>
+        <a href="index.html">工作时间：周一至周五 8:30-17:30</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> 荆州学院社团星河 · Web 前端开发课程设计作品</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

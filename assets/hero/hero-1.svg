@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8B7CF6"/>
+      <stop offset="1" stop-color="#F4716B"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".55"/>
+    </linearGradient>
+  </defs>
+  <circle cx="400" cy="300" r="280" fill="url(#sky)" opacity=".25"/>
+  <circle cx="640" cy="120" r="90" fill="#fff" opacity=".18"/>
+  <circle cx="140" cy="480" r="120" fill="#fff" opacity=".12"/>
+  <g transform="translate(200 110) rotate(-8)">
+    <rect width="360" height="380" rx="28" fill="url(#card)"/>
+    <rect x="34" y="40" width="130" height="12" rx="6" fill="#6D5DF6" opacity=".65"/>
+    <rect x="34" y="70" width="220" height="18" rx="9" fill="#312E81" opacity=".35"/>
+    <rect x="34" y="100" width="170" height="18" rx="9" fill="#312E81" opacity=".25"/>
+    <circle cx="180" cy="220" r="72" fill="#6D5DF6" opacity=".18"/>
+    <path d="M180 164l12 27 29 3-22 20 6 29-25-14-25 14 6-29-22-20 29-3z" fill="#6D5DF6" opacity=".75"/>
+    <rect x="34" y="320" width="120" height="14" rx="7" fill="#F4716B" opacity=".6"/>
+  </g>
+  <g transform="translate(430 240) rotate(10)">
+    <rect width="240" height="260" rx="24" fill="#fff" opacity=".75"/>
+    <circle cx="120" cy="105" r="50" fill="#F4716B" opacity=".35"/>
+    <rect x="40" y="180" width="160" height="12" rx="6" fill="#6D5DF6" opacity=".35"/>
+    <rect x="40" y="210" width="110" height="12" rx="6" fill="#6D5DF6" opacity=".22"/>
+  </g>
+  <g fill="#fff" opacity=".7">
+    <circle cx="100" cy="150" r="7"/>
+    <circle cx="700" cy="420" r="9"/>
+    <circle cx="720" cy="190" r="5"/>
+  </g>
+</svg>

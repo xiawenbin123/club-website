@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="荆州学院社团在线报名表，选择喜欢的社团并提交申请。">
+  <title>加入我们 - 荆州学院社团星河</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="join">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.svg" alt="社团星河logo">
+        <span class="brand-text"><strong>社团星河</strong><small>JINGZHOU UNIVERSITY</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="展开菜单" aria-expanded="false">☰</button>
+      <nav class="nav" aria-label="主导航">
+        <a href="index.html" data-nav="home">首页</a>
+        <a href="clubs.html" data-nav="clubs">社团一览</a>
+        <a href="news.html" data-nav="news">校园动态</a>
+        <a href="join.html" class="nav-cta" data-nav="join">加入我们</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">首页</a> / 加入我们</div>
+        <h1>加入我们</h1>
+        <p>填写下面的信息，选一个你心动的社团。我们会在三个工作日内与你联系。</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container form-layout">
+        <form class="form-card" id="joinForm" novalidate>
+          <h2 style="margin:0 0 6px;">社团报名表</h2>
+          <p style="margin:0 0 26px;color:var(--muted);font-size:14px;">带 <span style="color:var(--accent)">*</span> 的为必填项，请如实填写。</p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="fname">姓名 <span class="req">*</span></label>
+              <input id="fname" name="fname" type="text" placeholder="请输入你的姓名" autocomplete="name">
+              <span class="error"></span>
+            </div>
+            <div class="field">
+              <label for="fsid">学号 <span class="req">*</span></label>
+              <input id="fsid" name="fsid" type="text" inputmode="numeric" placeholder="8-14 位数字" maxlength="14">
+              <span class="error"></span>
+            </div>
+            <div class="field">
+              <label for="fphone">手机号 <span class="req">*</span></label>
+              <input id="fphone" name="fphone" type="tel" inputmode="numeric" placeholder="用于接收通知" maxlength="11">
+              <span class="error"></span>
+            </div>
+            <div class="field">
+              <label for="femail">邮箱（选填）</label>
+              <input id="femail" name="femail" type="email" placeholder="name@example.com">
+              <span class="error"></span>
+            </div>
+            <div class="field full">
+              <label for="fclub">意向社团 <span class="req">*</span></label>
+              <select id="fclub" name="fclub">
+                <option value="">请选择一个社团</option>
+              </select>
+              <span class="error"></span>
+            </div>
+            <div class="field full">
+              <label for="freason">自我介绍 / 加入理由 <span class="req">*</span></label>
+              <textarea id="freason" name="freason" placeholder="简单介绍一下自己，以及为什么想加入这个社团（至少 5 个字）"></textarea>
+              <span class="error"></span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">提交报名信息</button>
+            <a class="btn btn-outline" href="clubs.html">再看看社团</a>
+            <span class="form-note">这是课程设计演示站，信息仅保存在当前浏览器中。</span>
+          </div>
+        </form>
+
+        <aside class="info-card">
+          <h2>加入后你会获得</h2>
+          <ul>
+            <li>认识一群志同道合、愿意一起折腾的朋友</li>
+            <li>参与社团活动与专业培训的优先名额</li>
+            <li>展示自我的舞台：演出、展览、比赛与志愿服务</li>
+            <li>一份写着热爱与行动的大学生活回忆</li>
+          </ul>
+          <h2 style="margin-top:30px;">报名流程</h2>
+          <ul>
+            <li>第 1 步：选择感兴趣的社团</li>
+            <li>第 2 步：填写并提交报名信息</li>
+            <li>第 3 步：等待社团联系人与你沟通</li>
+          </ul>
+          <p style="margin-top:28px;font-size:13px;opacity:.8;">有疑问？发邮件到 club@example.edu.cn 咨询。</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="brand" href="index.html">
+          <img src="assets/logo.svg" alt="社团星河logo">
+          <span class="brand-text"><strong>社团星河</strong><small>JINGZHOU UNIVERSITY</small></span>
+        </a>
+        <p>荆州学院学生社团联合会官方展示网站。让每一份热爱都有处安放。</p>
+      </div>
+      <div class="footer-col">
+        <h4>快速导航</h4>
+        <a href="index.html">首页</a>
+        <a href="clubs.html">社团一览</a>
+        <a href="news.html">校园动态</a>
+        <a href="join.html">加入我们</a>
+      </div>
+      <div class="footer-col">
+        <h4>联系方式</h4>
+        <a href="mailto:club@example.edu.cn">club@example.edu.cn</a>
+        <a href="index.html">大学生活动中心 301</a>
+        <a href="index.html">工作时间：周一至周五 8:30-17:30</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> 荆州学院社团星河 · Web 前端开发课程设计作品</p>
+    </div>
+  </footer>
+
+  <div class="modal-mask" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div class="modal">
+      <div class="icon">✓</div>
+      <h3 id="successTitle">报名提交成功</h3>
+      <p id="successText"></p>
+      <button class="btn btn-primary" id="closeModal" type="button">好的</button>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
