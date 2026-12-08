@@ -24,8 +24,13 @@
     }
 
     const page = document.body.dataset.page || "";
+    const navMap = { "club-detail": "clubs", "news-detail": "news" };
+    const activeKey = navMap[page] || page;
     $$(".nav a[data-nav]").forEach((a) => {
-      if (a.dataset.nav === page) a.classList.add("active");
+      if (a.dataset.nav === activeKey) {
+        a.classList.add("active");
+        a.setAttribute("aria-current", "page");
+      }
     });
 
     $$("[data-year]").forEach((el) => { el.textContent = new Date().getFullYear(); });
@@ -260,6 +265,7 @@
     });
     const preset = getParam("club");
     if (preset) clubSelect.value = preset;
+    let lastFocused = null;
 
     const rules = {
       fname: (v) => v.trim() ? "" : "请填写你的姓名",
@@ -287,6 +293,14 @@
         if (input.closest(".field").classList.contains("invalid")) checkField(input);
       });
     });
+
+    const reason = $("#freason");
+    const counter = $("#reasonCounter");
+    if (reason && counter) {
+      const updateCounter = () => { counter.textContent = reason.value.length + " / 500"; };
+      reason.addEventListener("input", updateCounter);
+      updateCounter();
+    }
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -323,15 +337,21 @@
       $$(".error", form).forEach((e) => e.textContent = "");
       const clubName = (window.CLUBS.find((c) => c.id === data.club) || {}).name || "社团";
       $("#successText").textContent = data.name + " 同学，你申请加入「" + clubName + "」的信息已提交，我们会尽快联系你！";
+      lastFocused = document.activeElement;
       $("#successModal").classList.add("show");
+      $("#closeModal").focus();
     });
 
-    $("#closeModal").addEventListener("click", () => $("#successModal").classList.remove("show"));
+    function closeModal() {
+      $("#successModal").classList.remove("show");
+      if (lastFocused && lastFocused.focus) lastFocused.focus();
+    }
+    $("#closeModal").addEventListener("click", closeModal);
     $("#successModal").addEventListener("click", (e) => {
-      if (e.target.id === "successModal") $("#successModal").classList.remove("show");
+      if (e.target.id === "successModal") closeModal();
     });
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") $("#successModal").classList.remove("show");
+      if (e.key === "Escape" && $("#successModal").classList.contains("show")) closeModal();
     });
   }
 
@@ -350,6 +370,55 @@
   }
   window.showToast = showToast;
 
+  /* ---------- 滚动反馈：顶栏阴影 + 回到顶部 ---------- */
+  function initBackToTop() {
+    if ($("#toTop")) return;
+    const btn = document.createElement("button");
+    btn.id = "toTop";
+    btn.type = "button";
+    btn.className = "to-top";
+    btn.setAttribute("aria-label", "回到页面顶部");
+    btn.textContent = "↑";
+    btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    document.body.appendChild(btn);
+  }
+
+  function initScrollUI() {
+    const header = $(".site-header");
+    const top = $("#toTop");
+    let ticking = false;
+    function update() {
+      if (header) header.classList.toggle("scrolled", window.scrollY > 12);
+      if (top) top.classList.toggle("show", window.scrollY > 420);
+      ticking = false;
+    }
+    window.addEventListener("scroll", () => {
+      if (!ticking) { window.requestAnimationFrame(update); ticking = true; }
+    }, { passive: true });
+    update();
+  }
+
+  /* ---------- 滚动出现动画 ---------- */
+  function initReveal() {
+    if (!("IntersectionObserver" in window)) return;
+    const targets = $$(".section-head, .stat, .card, .event, .news-item, .panel, .cta-banner, .info-card");
+    if (!targets.length) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+
+    targets.forEach((el, i) => {
+      el.classList.add("reveal");
+      el.style.setProperty("--delay", Math.min(i % 6, 5) * 60 + "ms");
+      io.observe(el);
+    });
+  }
+
   /* ---------- 启动 ---------- */
   document.addEventListener("DOMContentLoaded", () => {
     setupCommon();
@@ -360,5 +429,8 @@
     initClubDetail();
     initNewsDetail();
     initJoinForm();
+    initBackToTop();
+    initScrollUI();
+    initReveal();
   });
 })();

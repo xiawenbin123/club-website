@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="荆州学院社团在线报名表，选择喜欢的社团并提交申请。">
   <title>加入我们 - 荆州学院社团星河</title>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="荆州学院社团星河">
+  <meta property="og:title" content="加入我们 - 荆州学院社团星河">
+  <meta property="og:description" content="荆州学院社团在线报名表，选择喜欢的社团并提交申请。">
+  <meta property="og:image" content="assets/logo.svg">
+  <meta name="theme-color" content="#6d5df6">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -71,7 +77,8 @@
             </div>
             <div class="field full">
               <label for="freason">自我介绍 / 加入理由 <span class="req">*</span></label>
-              <textarea id="freason" name="freason" placeholder="简单介绍一下自己，以及为什么想加入这个社团（至少 5 个字）"></textarea>
+              <textarea id="freason" name="freason" maxlength="500" placeholder="简单介绍一下自己，以及为什么想加入这个社团（至少 5 个字）"></textarea>
+              <span class="counter" id="reasonCounter">0 / 500</span>
               <span class="error"></span>
             </div>
           </div>
